@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Portfolio</title>
+    <meta
+      name="description"
+      content="GitHub-style portfolio for Data Analyst & Data Science roles."
+    />
+    <style>
+      :root {
+        /* GitHub dark (approx) */
+        --bg-0: #0d1117;
+        --bg-1: #161b22;
+        --bg-2: #0b1526;
+        --border: #30363d;
+        --text-0: #c9d1d9;
+        --text-1: #8b949e;
+        --link: #58a6ff;
+        --btn: #21262d;
+        --btn-hover: #30363d;
+        --success: #238636;
+        --success-hover: #2ea043;
+        --danger: #f85149;
+        --shadow: 0 0 0 1px var(--border), 0 16px 32px rgba(0, 0, 0, 0.65);
+
+        --radius: 12px;
+        --radius-sm: 8px;
+        --radius-xs: 6px;
+        --max: 1280px;
+
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+          sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg-0);
+        color: var(--text-0);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+
+      /* Top GitHub bar */
+      header {
+        background: #010409;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+      }
+
+      .gh-mark {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 auto;
+        color: #fff;
+      }
+
+      .topbar-spacer {
+        flex: 1;
+      }
+
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #0d1117;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 6px 10px;
+        min-width: 360px;
+        max-width: 520px;
+        width: 42vw;
+      }
+      .search svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--text-1);
+        flex: 0 0 auto;
+      }
+      .search input {
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--text-0);
+        width: 100%;
+        font-size: 13px;
+      }
+      .search kbd {
+        color: var(--text-1);
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+        border-radius: 6px;
+        padding: 2px 6px;
+        font-size: 12px;
+      }
+
+      .top-icons {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-0);
+        cursor: pointer;
+      }
+      .icon-btn:hover {
+        background: rgba(110, 118, 129, 0.1);
+        border-color: rgba(110, 118, 129, 0.2);
+      }
+      .icon-btn svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+
+      /* Secondary nav (Overview / Repos / Projects...) */
+      .subnav {
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-0);
+      }
+      .subnav-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 0 0 0;
+        overflow-x: auto;
+      }
+      .tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-bottom: 2px solid transparent;
+        color: var(--text-0);
+        white-space: nowrap;
+        border-top-left-radius: 6px;
+        border-top-right-radius: 6px;
+      }
+      .tab svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--text-1);
+      }
+      .tab.active {
+        border-bottom-color: #f78166;
+        font-weight: 600;
+      }
+      .pill {
+        background: rgba(110, 118, 129, 0.35);
+        border-radius: 999px;
+        padding: 0 8px;
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--text-0);
+      }
+
+      /* Layout */
+      main {
+        padding: 22px 0 40px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 312px 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      /* Profile card */
+      .profile {
+        padding-right: 8px;
+      }
+
+      .avatar {
+        width: 100%;
+        max-width: 280px;
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: radial-gradient(
+            120px 120px at 30% 30%,
+            rgba(88, 166, 255, 0.35),
+            transparent 70%
+          ),
+          radial-gradient(
+            160px 160px at 80% 60%,
+            rgba(46, 160, 67, 0.25),
+            transparent 70%
+          ),
+          #0b1220;
+        display: grid;
+        place-items: center;
+        margin-bottom: 14px;
+        overflow: hidden;
+        position: relative;
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none; /* enabled via JS when avatarUrl exists */
+      }
+      .avatar .initials {
+        font-weight: 700;
+        font-size: 42px;
+        letter-spacing: 0.5px;
+        color: rgba(201, 209, 217, 0.9);
+        user-select: none;
+      }
+      .avatar .status-dot {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: var(--bg-1);
+        display: grid;
+        place-items: center;
+      }
+      .avatar .status-dot svg {
+        width: 14px;
+        height: 14px;
+        fill: var(--text-1);
+      }
+
+      .name {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .handle {
+        margin: 4px 0 12px;
+        font-size: 18px;
+        font-weight: 300;
+        color: var(--text-1);
+      }
+
+      .bio {
+        color: var(--text-0);
+        font-size: 14px;
+        margin: 0 0 14px;
+      }
+
+      .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        background: var(--btn);
+        border: 1px solid var(--border);
+        color: var(--text-0);
+        border-radius: 6px;
+        padding: 7px 10px;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+      }
+      .btn:hover {
+        background: var(--btn-hover);
+        text-decoration: none;
+      }
+      .btn.secondary {
+        margin-top: 8px;
+      }
+
+      .counts {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 12px 0 18px;
+        color: var(--text-1);
+        font-size: 12px;
+      }
+      .counts a {
+        color: var(--text-1);
+      }
+      .counts strong {
+        color: var(--text-0);
+        font-weight: 600;
+      }
+
+      .details {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+        margin-top: 10px;
+      }
+      .details li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        color: var(--text-0);
+        word-break: break-word;
+      }
+      .details svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--text-1);
+        flex: 0 0 auto;
+      }
+
+      .side-block {
+        margin-top: 20px;
+      }
+      .side-block h3 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-0);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .side-block h3 svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--text-1);
+        flex: 0 0 auto;
+      }
+      .achievements {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .badge-round {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: radial-gradient(
+            18px 18px at 30% 30%,
+            rgba(227, 179, 65, 0.35),
+            transparent 70%
+          ),
+          radial-gradient(
+            18px 18px at 70% 70%,
+            rgba(88, 166, 255, 0.25),
+            transparent 70%
+          ),
+          var(--bg-1);
+        display: grid;
+        place-items: center;
+        position: relative;
+        cursor: default;
+        transition: transform 120ms ease, border-color 120ms ease;
+        overflow: visible; /* keep tooltips visible */
+      }
+      .badge-media {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        overflow: hidden; /* clip only the image */
+        display: grid;
+        place-items: center;
+      }
+      .badge-round:hover {
+        transform: translateY(-1px);
+        border-color: rgba(88, 166, 255, 0.45);
+      }
+      .badge-round svg {
+        width: 30px;
+        height: 30px;
+        fill: rgba(201, 209, 217, 0.9);
+      }
+      .badge-round img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 50%;
+        transform: var(--img-t, none);
+      }
+      .badge-round.fun {
+        background: radial-gradient(
+            18px 18px at 25% 30%,
+            rgba(217, 70, 239, 0.35),
+            transparent 70%
+          ),
+          radial-gradient(
+            22px 22px at 70% 70%,
+            rgba(34, 211, 238, 0.25),
+            transparent 70%
+          ),
+          radial-gradient(
+            22px 22px at 60% 25%,
+            rgba(74, 222, 128, 0.18),
+            transparent 70%
+          ),
+          var(--bg-1);
+        box-shadow: 0 0 0 1px rgba(88, 166, 255, 0.08), 0 0 22px rgba(88, 166, 255, 0.06);
+      }
+      .badge-round.fun.pulse {
+        animation: badgePulse 2.6s ease-in-out infinite;
+      }
+      @keyframes badgePulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 1px rgba(88, 166, 255, 0.08), 0 0 18px rgba(88, 166, 255, 0.06);
+        }
+        50% {
+          box-shadow: 0 0 0 1px rgba(56, 139, 253, 0.25), 0 0 34px rgba(56, 139, 253, 0.14);
+        }
+      }
+      .badge-round[data-tip]::after {
+        content: attr(data-tip);
+        position: absolute;
+        left: 50%;
+        top: calc(100% + 10px);
+        transform: translateX(-50%);
+        background: #0b1220;
+        border: 1px solid rgba(48, 54, 61, 0.9);
+        color: var(--text-0);
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 12px;
+        line-height: 1.25;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 120ms ease, transform 120ms ease;
+        z-index: 5;
+      }
+      .badge-round[data-tip]::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: calc(100% + 3px);
+        transform: translateX(-50%);
+        width: 10px;
+        height: 10px;
+        background: #0b1220;
+        border-left: 1px solid rgba(48, 54, 61, 0.9);
+        border-top: 1px solid rgba(48, 54, 61, 0.9);
+        rotate: 45deg;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 120ms ease;
+        z-index: 5;
+      }
+      .badge-round:hover::after {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-2px);
+      }
+      .badge-round:hover::before {
+        opacity: 1;
+      }
+      .orgs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 12px;
+        color: var(--text-1);
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .chip svg {
+        width: 14px;
+        height: 14px;
+        fill: currentColor;
+        opacity: 0.95;
+      }
+
+      /* Main column */
+      .notice {
+        border: 1px solid rgba(88, 166, 255, 0.35);
+        background: rgba(88, 166, 255, 0.08);
+        border-radius: 8px;
+        padding: 12px 12px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 14px;
+      }
+      .notice svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--link);
+        flex: 0 0 auto;
+        margin-top: 2px;
+      }
+      .notice p {
+        margin: 0;
+        color: var(--text-0);
+        font-size: 13px;
+      }
+      .notice a {
+        color: var(--link);
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 10px 0 10px;
+      }
+      .section-head h2 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .small-link {
+        color: var(--link);
+        font-size: 12px;
+      }
+
+      /* Repositories toolbar (search + filters) */
+      .repos-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 10px 0 14px;
+      }
+      .repo-search {
+        flex: 1 1 280px;
+        min-width: 240px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--bg-0);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+      .repo-search svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--text-1);
+        flex: 0 0 auto;
+      }
+      .repo-search input {
+        width: 100%;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--text-0);
+        font-size: 13px;
+      }
+      .filters {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .fchip {
+        border: 1px solid rgba(110, 118, 129, 0.45);
+        background: rgba(110, 118, 129, 0.12);
+        color: var(--text-0);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 12px;
+        cursor: pointer;
+        user-select: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .fchip svg {
+        width: 14px;
+        height: 14px;
+        fill: currentColor;
+        opacity: 0.95;
+      }
+      .fchip:hover {
+        border-color: rgba(110, 118, 129, 0.7);
+      }
+      .fchip.active {
+        border-color: rgba(56, 139, 253, 0.6);
+        background: rgba(56, 139, 253, 0.18);
+        color: #dbeafe;
+      }
+
+      .repo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .repo-card {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg-0);
+        overflow: hidden;
+        min-height: 260px;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        transition: transform 120ms ease, border-color 120ms ease;
+      }
+      .repo-card:hover {
+        transform: translateY(-1px);
+        border-color: rgba(88, 166, 255, 0.4);
+      }
+      .repo-cover {
+        height: 138px;
+        background: radial-gradient(
+            180px 120px at 20% 30%,
+            rgba(88, 166, 255, 0.35),
+            transparent 70%
+          ),
+          radial-gradient(
+            220px 140px at 70% 65%,
+            rgba(46, 160, 67, 0.25),
+            transparent 70%
+          ),
+          linear-gradient(135deg, #0b1526, #0d1117);
+        border-bottom: 1px solid rgba(48, 54, 61, 0.8);
+        position: relative;
+      }
+      .repo-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none; /* enabled via JS when coverUrl exists */
+      }
+      .repo-body {
+        padding: 12px 12px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1 1 auto;
+      }
+      .repo-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 2px;
+      }
+      .repo-name {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        color: var(--link);
+        word-break: break-word;
+      }
+      .repo-name svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--text-1);
+        flex: 0 0 auto;
+      }
+      .repo-vis {
+        border: 1px solid var(--border);
+        color: var(--text-1);
+        border-radius: 999px;
+        padding: 1px 9px;
+        font-size: 12px;
+        line-height: 18px;
+        white-space: nowrap;
+      }
+      .repo-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-1);
+        font-size: 12px;
+        flex-wrap: wrap;
+      }
+      .lang-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+      .repo-desc {
+        color: var(--text-1);
+        font-size: 12px;
+        line-height: 1.35;
+        min-height: 34px;
+      }
+      .repo-topics {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 2px;
+      }
+      .tag {
+        background: rgba(56, 139, 253, 0.12);
+        color: var(--link);
+        border-radius: 999px;
+        padding: 2px 9px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      /* Contributions */
+      .contrib-wrap {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        background: var(--bg-0);
+      }
+      .contrib-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+      .contrib-top .title {
+        font-size: 13px;
+        color: var(--text-0);
+      }
+      .year-select {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .year-btn {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-1);
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .year-btn.active {
+        background: rgba(88, 166, 255, 0.12);
+        border-color: rgba(88, 166, 255, 0.35);
+        color: var(--text-0);
+      }
+      .heatmap {
+        overflow-x: auto;
+      }
+      .contrib-img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        display: none; /* enabled via JS */
+        background: var(--bg-0);
+      }
+      .months {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+      .days-col {
+        display: grid;
+        grid-template-rows: repeat(7, 12px);
+        gap: 3px;
+        padding-top: 18px;
+        color: var(--text-1);
+        font-size: 10px;
+      }
+      .days-col span {
+        height: 12px;
+        display: grid;
+        align-items: center;
+      }
+      .map-area {
+        min-width: 720px;
+      }
+      .month-labels {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 0;
+        color: var(--text-1);
+        font-size: 10px;
+        padding-left: 1px;
+        margin-bottom: 6px;
+        user-select: none;
+      }
+      .month-labels span {
+        justify-self: start;
+      }
+
+      .squares {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 12px;
+        grid-template-rows: repeat(7, 12px);
+        gap: 3px;
+      }
+      .sq {
+        width: 12px;
+        height: 12px;
+        border-radius: 2px;
+        background: #161b22;
+        outline: 1px solid rgba(255, 255, 255, 0.05);
+        outline-offset: -1px;
+      }
+      .l1 {
+        background: #0e4429;
+      }
+      .l2 {
+        background: #006d32;
+      }
+      .l3 {
+        background: #26a641;
+      }
+      .l4 {
+        background: #39d353;
+      }
+
+      .legend {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        color: var(--text-1);
+        font-size: 10px;
+        margin-top: 10px;
+        user-select: none;
+      }
+      .legend .strip {
+        display: flex;
+        gap: 3px;
+      }
+
+      /* Modal (project details) */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        z-index: 50;
+      }
+      .modal.open {
+        display: flex;
+      }
+      .modal-card {
+        width: 100%;
+        max-width: 720px;
+        background: var(--bg-1);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        max-height: 92vh;
+      }
+      .modal-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .modal-title {
+        font-weight: 800;
+        font-size: 14px;
+        word-break: break-word;
+      }
+      .modal-close {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        background: transparent;
+        cursor: pointer;
+        color: var(--text-1);
+      }
+      .modal-close:hover {
+        color: var(--text-0);
+        background: rgba(110, 118, 129, 0.12);
+      }
+      .modal-close svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+      .modal-body {
+        padding: 14px;
+        overflow: auto;
+      }
+      .modal-body img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        display: none; /* enabled when provided */
+        margin-bottom: 12px;
+      }
+      .modal-desc {
+        margin: 0;
+        color: var(--text-0);
+      }
+      .modal-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .topic {
+        background: rgba(56, 139, 253, 0.12);
+        color: var(--link);
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .modal-foot {
+        border-top: 1px solid var(--border);
+        padding: 12px 14px;
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      .btn-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--btn);
+        color: var(--text-0);
+        cursor: pointer;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .btn-pill:hover {
+        background: var(--btn-hover);
+        text-decoration: none;
+      }
+      .btn-pill.primary {
+        background: var(--success);
+        border-color: rgba(240, 246, 252, 0.14);
+        color: #fff;
+      }
+      .btn-pill.primary:hover {
+        background: var(--success-hover);
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 26px 0;
+        color: var(--text-1);
+        font-size: 12px;
+      }
+      .footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        text-align: center;
+      }
+
+      /* Responsive */
+      @media (max-width: 980px) {
+        .search {
+          min-width: 0;
+          width: 40vw;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .profile {
+          padding-right: 0;
+        }
+        .avatar {
+          max-width: 120px;
+          margin: 0 0 12px;
+        }
+      }
+      @media (max-width: 620px) {
+        .search {
+          display: none;
+        }
+        .repo-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="topbar">
+          <svg class="gh-mark" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+            ></path>
+          </svg>
+
+          <div class="search" role="search" aria-label="Search">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M10.68 11.74a6 6 0 1 1 1.06-1.06l3.22 3.22a.75.75 0 1 1-1.06 1.06l-3.22-3.22ZM11 6a5 5 0 1 0-10 0 5 5 0 0 0 10 0Z"
+              ></path>
+            </svg>
+            <input id="globalSearch" placeholder="Type / to search" />
+            <kbd>/</kbd>
+          </div>
+
+          <div class="topbar-spacer"></div>
+
+          <div class="top-icons" aria-label="Top actions">
+            <button class="icon-btn" type="button" aria-label="Notifications">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8 16a2 2 0 0 0 1.985-1.75H6.015A2 2 0 0 0 8 16ZM14 12H2c.55-.6 1-1.4 1-2.5V7a5 5 0 1 1 10 0v2.5c0 1.1.45 1.9 1 2.5Zm-2.5-4.5V7a3.5 3.5 0 1 0-7 0v.5c0 1.35-.38 2.47-1 3.25h10c-.62-.78-1-1.9-1-3.25Z"
+                ></path>
+              </svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Create new">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M7.25 1.5a.75.75 0 0 1 1.5 0v5.75H14a.75.75 0 0 1 0 1.5H8.75V14a.75.75 0 0 1-1.5 0V8.75H2a.75.75 0 0 1 0-1.5h5.25Z"
+                ></path>
+              </svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Profile menu">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8 7a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 1.5c-3.314 0-6 1.79-6 4v.75c0 .414.336.75.75.75h10.5a.75.75 0 0 0 .75-.75V12.5c0-2.21-2.686-4-6-4Z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="subnav">
+        <div class="wrap">
+          <nav class="subnav-row" aria-label="Profile navigation">
+            <a class="tab" href="#overview">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M0 1.75A.75.75 0 0 1 .75 1h14.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 1.75ZM0 8a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 8Zm.75 5.25a.75.75 0 0 0 0 1.5h14.5a.75.75 0 0 0 0-1.5H.75Z"
+                ></path>
+              </svg>
+              Overview
+            </a>
+            <a class="tab active" href="#repositories">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 1 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 0 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 0 1 1-1Zm-7.25 10.75v3.25a.25.25 0 0 0 .4.2l1.45-1.087a.25.25 0 0 1 .3 0L8.85 15.7a.25.25 0 0 0 .4-.2v-3.25a.25.25 0 0 0-.25-.25h-3.5a.25.25 0 0 0-.25.25Z"
+                ></path>
+              </svg>
+              Repositories <span class="pill" id="repoCountPill">6</span>
+            </a>
+            <a class="tab" href="#projects">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M2 1.75A.75.75 0 0 1 2.75 1h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 1.75ZM3 4h10v10H3V4Zm-.75-1.5A1.25 1.25 0 0 0 1 3.75v10.5A1.25 1.25 0 0 0 2.25 15.5h11.5A1.25 1.25 0 0 0 15 14.25V3.75A1.25 1.25 0 0 0 13.75 2.5H2.25Z"
+                ></path>
+              </svg>
+              Projects
+            </a>
+            <a class="tab" href="#packages">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8.878.392a1.75 1.75 0 0 0-1.756 0L2.372 3.13A1.75 1.75 0 0 0 1.5 4.64v6.72c0 .627.334 1.206.872 1.51l4.75 2.738a1.75 1.75 0 0 0 1.756 0l4.75-2.738a1.75 1.75 0 0 0 .872-1.51V4.64c0-.627-.334-1.206-.872-1.51ZM8 1.71l4.442 2.56L8 6.83 3.558 4.27ZM2.75 5.39l4.5 2.6v5.18l-4.5-2.6Zm6 7.78V7.99l4.5-2.6v5.18Z"
+                ></path>
+              </svg>
+              Packages
+            </a>
+            <a class="tab" href="#stars">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8 12.027l3.708 2.246-.98-4.2 3.265-2.83-4.29-.37L8 2.93 6.297 6.873l-4.29.37 3.265 2.83-.98 4.2Z"
+                ></path>
+              </svg>
+              Stars
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap" id="repositories">
+      <div class="grid">
+        <aside class="profile">
+          <div class="avatar" aria-label="Profile avatar">
+            <img id="avatarImg" alt="Profile photo" />
+            <div class="initials" id="avatarInitials">MS</div>
+            <div class="status-dot" aria-hidden="true">
+              <svg viewBox="0 0 16 16">
+                <path
+                  d="M1.75 8a6.25 6.25 0 1 1 12.5 0A6.25 6.25 0 0 1 1.75 8Zm6.25 4a.75.75 0 0 0 .75-.75V8.75h2.5a.75.75 0 0 0 0-1.5h-2.5V4.75a.75.75 0 0 0-1.5 0v2.5h-2.5a.75.75 0 0 0 0 1.5h2.5v2.5c0 .414.336.75.75.75Z"
+                ></path>
+              </svg>
+            </div>
+          </div>
+
+          <h1 class="name" id="fullName">Manpreet Singh</h1>
+          <div class="handle" id="handle">@mansingh-04</div>
+          <p class="bio" id="bio"></p>
+
+          <a class="btn" id="primaryCta" href="#" target="_blank" rel="noreferrer"></a>
+          <a
+            class="btn secondary"
+            id="secondaryCta"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+          ></a>
+
+          <div class="counts">
+            <a href="#" id="followersLink"
+              ><strong id="followersCount">1</strong> follower</a
+            >
+            <span>·</span>
+            <a href="#" id="followingLink"
+              ><strong id="followingCount">1</strong> following</a
+            >
+          </div>
+
+          <ul class="details" aria-label="Profile details">
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M11.536 3.464a5 5 0 0 1 0 7.072L8 14.07l-3.536-3.535a5 5 0 1 1 7.072-7.072v.001Zm1.06 8.132a6.5 6.5 0 1 0-9.192 0l3.535 3.536a1.5 1.5 0 0 0 2.122 0l3.535-3.536ZM8 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"
+                ></path>
+              </svg>
+              <span id="location">New Delhi, India</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.251c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.809L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.809v6.442Zm13-8.181v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88Z"
+                ></path>
+              </svg>
+              <a id="emailLink" href="mailto:manwork.tr@gmail.com"
+                >manwork.tr@gmail.com</a
+              >
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M7.775 3.275 9.025 2.025a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"
+                ></path>
+              </svg>
+              <a
+                id="linkedinLink"
+                href="https://www.linkedin.com/in/manpreet-singh-9bb415318/"
+                target="_blank"
+                rel="noreferrer"
+                >linkedin.com/in/manpreet-singh-9bb415318</a
+              >
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                ></path>
+              </svg>
+              <a
+                id="githubLink"
+                href="https://github.com/mansingh-04"
+                target="_blank"
+                rel="noreferrer"
+                >github.com/mansingh-04</a
+              >
+            </li>
+          </ul>
+
+          <div class="side-block" aria-label="Achievements">
+            <h3>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8 0a.75.75 0 0 1 .75.75V2h2.5A1.75 1.75 0 0 1 13 3.75V6a3.5 3.5 0 0 1-3.25 3.49V11h1.5a.75.75 0 0 1 0 1.5H4.75a.75.75 0 0 1 0-1.5h1.5V9.49A3.5 3.5 0 0 1 3 6V3.75A1.75 1.75 0 0 1 4.75 2h2.5V.75A.75.75 0 0 1 8 0Zm3.25 3.5h-6.5V6A2 2 0 1 0 9.5 6V3.5h1.75ZM4.75 3.5H3.75V6a2 2 0 0 0 1.5 1.93V3.5Zm8.5 0h-1v4.43A2 2 0 0 0 13.75 6V3.5ZM7.75 9.5V11h.5V9.5h-.5Z"
+                ></path>
+              </svg>
+              Achievements
+            </h3>
+            <div class="achievements" id="achievementsRow"></div>
+          </div>
+
+          <div class="side-block" aria-label="Organizations / Skills">
+            <h3>Organizations</h3>
+            <div class="orgs" id="skillsChips">
+              <span class="chip">Excel</span>
+              <span class="chip">Tableau</span>
+              <span class="chip">Looker Studio</span>
+              <span class="chip">Python</span>
+            </div>
+          </div>
+        </aside>
+
+        <section aria-label="Overview content">
+          <div class="section-head">
+            <h2>
+              <span style="display:inline-flex;align-items:center;gap:8px">
+                <svg viewBox="0 0 16 16" aria-hidden="true" style="width:16px;height:16px;fill:var(--text-1)">
+                  <path
+                    d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 1 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 0 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 0 1 1-1Zm-7.25 10.75v3.25a.25.25 0 0 0 .4.2l1.45-1.087a.25.25 0 0 1 .3 0L8.85 15.7a.25.25 0 0 0 .4-.2v-3.25a.25.25 0 0 0-.25-.25h-3.5a.25.25 0 0 0-.25.25Z"
+                  ></path>
+                </svg>
+                Repositories <span class="pill" id="reposCountInline">6</span>
+              </span>
+            </h2>
+            <a class="small-link" href="#" id="viewAllLink">View on GitHub</a>
+          </div>
+
+          <div class="repos-toolbar" aria-label="Repository search and filters">
+            <div class="repo-search" role="search" aria-label="Search repositories">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M10.68 11.74a6 6 0 1 1 1.06-1.06l3.22 3.22a.75.75 0 1 1-1.06 1.06l-3.22-3.22ZM11 6a5 5 0 1 0-10 0 5 5 0 0 0 10 0Z"
+                ></path>
+              </svg>
+              <input id="repoSearch" placeholder="Find a repository..." />
+            </div>
+            <div class="filters" id="repoFilters" aria-label="Filters"></div>
+          </div>
+
+          <div class="repo-grid" id="repoGrid"></div>
+
+          <div class="contrib-wrap" aria-label="Contributions" style="display:none">
+            <div class="contrib-top">
+              <div class="title" id="contribTitle">
+                399 contributions in the last year
+              </div>
+              <div class="year-select" aria-label="Contribution years">
+                <button class="year-btn active" type="button" data-year="2026">
+                  2026
+                </button>
+                <button class="year-btn" type="button" data-year="2025">
+                  2025
+                </button>
+                <button class="year-btn" type="button" data-year="2024">
+                  2024
+                </button>
+              </div>
+            </div>
+
+            <img id="contribImg" class="contrib-img" alt="GitHub contributions chart" />
+
+            <div class="heatmap" role="img" aria-label="Contribution heatmap">
+              <div class="months">
+                <div class="days-col" aria-hidden="true">
+                  <span>Mon</span><span></span><span>Wed</span><span></span
+                  ><span>Fri</span><span></span><span></span>
+                </div>
+                <div class="map-area">
+                  <div class="month-labels" aria-hidden="true" id="monthLabels"></div>
+                  <div class="squares" id="heatSquares"></div>
+                </div>
+              </div>
+              <div class="legend" aria-hidden="true">
+                Less
+                <div class="strip">
+                  <div class="sq"></div>
+                  <div class="sq l1"></div>
+                  <div class="sq l2"></div>
+                  <div class="sq l3"></div>
+                  <div class="sq l4"></div>
+                </div>
+                More
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-row">
+          <span>© <span id="yearNow"></span> <span id="footerName">Manpreet</span></span>
+          <a href="#" id="footerLinkedIn" target="_blank" rel="noreferrer"
+            >LinkedIn</a
+          >
+          <a href="#" id="footerGitHub" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="#" id="footerEmail">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="projectModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Project">
+        <div class="modal-head">
+          <div class="modal-title" id="mTitle">Project title</div>
+          <button class="modal-close" type="button" id="mClose" aria-label="Close">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <img id="mImg" alt="Project cover" />
+          <p class="modal-desc" id="mDesc"></p>
+          <div class="modal-tags" id="mTags"></div>
+        </div>
+        <div class="modal-foot">
+          <a class="btn-pill" href="#" target="_blank" rel="noreferrer" id="mRepo"
+            >View repo</a
+          >
+          <a
+            class="btn-pill primary"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+            id="mLive"
+            >View live dashboard</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Edit this CONFIG only (everything else renders from it).
+      const CONFIG = {
+        fullName: "Manpreet Singh",
+        handle: "mansingh-04",
+        headline:
+          "Data Analyst & Data Science • Dashboards • SQL • Python • Business insights",
+        location: "New Delhi, India",
+        email: "manwork.tr@gmail.com",
+        avatarUrl: "", // put `assets/avatar.jpg` after you add it
+        links: {
+          github: "https://github.com/mansingh-04",
+          linkedin: "https://www.linkedin.com/in/manpreet-singh-9bb415318/",
+          website: "https://mansinghportfolio.vercel.app/",
+        },
+        cta: {
+          primaryText: "LinkedIn",
+          primaryUrl: "https://www.linkedin.com/in/manpreet-singh-9bb415318/",
+          secondaryText: "Website / Resume",
+          secondaryUrl: "https://mansinghportfolio.vercel.app/",
+        },
+        counts: {
+          followers: 1,
+          following: 1,
+        },
+        skills: ["Excel", "Tableau", "Looker Studio", "Python"],
+        skillIcons: {
+          Excel:
+            "M12.5 2h-9A1.5 1.5 0 0 0 2 3.5v9A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 12.5 2ZM6.1 11.7 4.4 9.2 6.1 6.7h1.3L5.7 9.2l1.7 2.5H6.1Zm5.5 0H10.3l1.7-2.5-1.7-2.5h1.3l1.7 2.5-1.7 2.5Z",
+          Tableau:
+            "M8 1.25a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5V6.5a.75.75 0 0 1-1.5 0V6h-1.5a.75.75 0 0 1 0-1.5h1.5V2A.75.75 0 0 1 8 1.25ZM4 4.75a.75.75 0 0 1 .75.75V7h1.5a.75.75 0 0 1 0 1.5h-1.5V10A.75.75 0 0 1 3.25 10V8.5H1.75a.75.75 0 0 1 0-1.5h1.5V5.5A.75.75 0 0 1 4 4.75Zm8 0a.75.75 0 0 1 .75.75V7h1.5a.75.75 0 0 1 0 1.5h-1.5V10A.75.75 0 0 1 11.25 10V8.5h-1.5a.75.75 0 0 1 0-1.5h1.5V5.5a.75.75 0 0 1 .75-.75ZM8 9.5a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5V14a.75.75 0 0 1-1.5 0v-.75h-1.5a.75.75 0 0 1 0-1.5h1.5v-1.5A.75.75 0 0 1 8 9.5Z",
+          "Looker Studio":
+            "M3 2.75A.75.75 0 0 1 3.75 2h8.5a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-8.5A.75.75 0 0 1 3 13.25V2.75Zm1.5.75v9h7v-9h-7Zm1.5 7.75a.75.75 0 0 1 .75-.75h.25V6a.75.75 0 0 1 1.5 0v4.5h.25a.75.75 0 0 1 0 1.5H6.75a.75.75 0 0 1-.75-.75ZM9.5 6.75a.75.75 0 0 1 1.5 0V10.5a.75.75 0 0 1-1.5 0V6.75Z",
+          Python:
+            "M7.75 1.5h.5c2.2 0 2.75.55 2.75 2.75v1.25H6.5C4.85 5.5 4 6.35 4 8s.85 2.5 2.5 2.5h4.5V12c0 1.65-.85 2.5-2.5 2.5h-.5c-2.2 0-2.75-.55-2.75-2.75V11h3a.75.75 0 0 0 0-1.5H6.25A3.25 3.25 0 0 1 3 6.25V4.25C3 2.05 3.55 1.5 5.75 1.5h2ZM10 3.5a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0Z",
+          AI:
+            "8 1.5a2.5 2.5 0 0 0-2.45 2H4.25a.75.75 0 0 0 0 1.5h1.3v1.25H4.25a.75.75 0 0 0 0 1.5h1.3V10H4.25a.75.75 0 0 0 0 1.5h1.3A2.5 2.5 0 0 0 8 14.5a2.5 2.5 0 0 0 2.45-2H11.75a.75.75 0 0 0 0-1.5h-1.3V8.75h1.3a.75.75 0 0 0 0-1.5h-1.3V5h1.3a.75.75 0 0 0 0-1.5h-1.3A2.5 2.5 0 0 0 8 1.5Zm-.75 4.25A.75.75 0 0 1 8 5h.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Zm0 3A.75.75 0 0 1 8 8h.75a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75Z",
+        },
+        funAchievements: [
+          {
+            title: "Bug Whisperer",
+            detail: "Talks to errors until they confess.",
+            style: "fun pulse",
+            iconUrl: "assets/ach_bug.png",
+          },
+          {
+            title: "Dashboard Jedi",
+            detail: "Turns messy data into calm insights.",
+            style: "fun",
+            iconUrl: "assets/ach_chart.png",
+          },
+          {
+            title: "Coffee-to-Code Converter",
+            detail: "1 espresso = 3 features.",
+            style: "fun",
+            iconUrl: "assets/ach_coffee.png",
+            // Fine-tune the crop/zoom for images with extra padding
+            fit: { scale: 1.18, x: 4, y: -2 },
+          },
+        ],
+        notice: {
+          text:
+            "Tip: add a PDF resume link (or a Calendly) to the sidebar CTA for recruiters. You can update it anytime in ",
+          linkText: "CONFIG",
+          linkUrl: "#",
+        },
+        pins: [
+          {
+            name: "SnW1",
+            visibility: "Public",
+            lang: { label: "HTML", color: "#e34c26" },
+            desc: "GitHub-style portfolio landing page (HTML/CSS).",
+            topics: ["portfolio", "ui"],
+            repoUrl: "https://github.com/mansingh-04/SnW1",
+            liveUrl: "https://mansinghportfolio.vercel.app/",
+            coverUrl: "",
+          },
+          {
+            name: "Project1",
+            visibility: "Public",
+            lang: { label: "HTML", color: "#e34c26" },
+            desc: "Dashboard case study with data cleaning + storytelling.",
+            topics: ["dashboard", "case-study"],
+            repoUrl: "https://github.com/mansingh-04/Project1",
+            liveUrl: "https://mansinghportfolio.vercel.app/",
+            coverUrl: "",
+          },
+          {
+            name: "api",
+            visibility: "Public",
+            lang: { label: "JavaScript", color: "#f1e05a" },
+            desc: "API data pull + transformation pipeline for analytics.",
+            topics: ["api", "etl"],
+            repoUrl: "https://github.com/mansingh-04/api",
+            liveUrl: "https://mansinghportfolio.vercel.app/",
+            coverUrl: "",
+          },
+          {
+            name: "Final_2.0",
+            visibility: "Public",
+            lang: { label: "HTML", color: "#e34c26" },
+            desc: "Professional portfolio with projects + dashboards.",
+            topics: ["portfolio", "github-pages"],
+            repoUrl: "https://github.com/mansingh-04/Final_2.0",
+            liveUrl: "https://mansinghportfolio.vercel.app/",
+            coverUrl: "",
+          },
+          {
+            name: "portfolio",
+            visibility: "Public",
+            lang: { label: "CSS", color: "#563d7c" },
+            desc: "UI components and layouts in a clean design system.",
+            topics: ["css", "components"],
+            repoUrl: "https://github.com/mansingh-04/portfolio",
+            liveUrl: "https://mansinghportfolio.vercel.app/",
+            coverUrl: "",
+          },
+          {
+            name: "discord_clone",
+            visibility: "Public",
+            lang: { label: "JavaScript", color: "#f1e05a" },
+            desc: "Front-end clone to demonstrate UI craftsmanship.",
+            topics: ["frontend", "ui"],
+            repoUrl: "https://github.com/mansingh-04/discord_clone",
+            liveUrl: "https://mansinghportfolio.vercel.app/",
+            coverUrl: "",
+          },
+        ],
+        contributions: {
+          totalText: "399 contributions in the last year",
+          months: ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
+          weeks: 53,
+          // Use a real contributions chart image (works on GitHub Pages).
+          // If you prefer the synthetic grid, set this to "".
+          imageUrl: "https://ghchart.rshah.org/39d353/mansingh-04",
+        },
+        githubLive: {
+          enabled: true,
+          // If enabled, pulls live profile + popular repos from GitHub REST API.
+          // Falls back to CONFIG.* if the API is rate-limited or unavailable.
+          popularReposLimit: 6,
+          excludeForks: true,
+        },
+      };
+
+      // ---------- Render profile ----------
+      document.title = `${CONFIG.fullName} (${CONFIG.handle})`;
+      document.getElementById("fullName").textContent = CONFIG.fullName;
+      document.getElementById("footerName").textContent = CONFIG.fullName;
+      document.getElementById("handle").textContent = `@${CONFIG.handle}`;
+      document.getElementById("location").textContent = CONFIG.location;
+      document.getElementById("bio").textContent = CONFIG.headline;
+
+      const emailLink = document.getElementById("emailLink");
+      emailLink.textContent = CONFIG.email;
+      emailLink.href = `mailto:${CONFIG.email}`;
+
+      const githubLink = document.getElementById("githubLink");
+      githubLink.textContent = CONFIG.links.github.replace("https://", "");
+      githubLink.href = CONFIG.links.github;
+
+      const linkedinLink = document.getElementById("linkedinLink");
+      linkedinLink.textContent = CONFIG.links.linkedin
+        .replace("https://", "")
+        .replace(/\/$/, "");
+      linkedinLink.href = CONFIG.links.linkedin;
+
+      const primaryCta = document.getElementById("primaryCta");
+      primaryCta.textContent = CONFIG.cta.primaryText;
+      primaryCta.href = CONFIG.cta.primaryUrl;
+
+      const secondaryCta = document.getElementById("secondaryCta");
+      secondaryCta.textContent = CONFIG.cta.secondaryText;
+      secondaryCta.href = CONFIG.cta.secondaryUrl;
+
+      document.getElementById("followersCount").textContent = CONFIG.counts.followers;
+      document.getElementById("followingCount").textContent = CONFIG.counts.following;
+
+      // Avatar: show initials fallback unless avatarUrl is set.
+      const initialsEl = document.getElementById("avatarInitials");
+      const parts = CONFIG.fullName.trim().split(/\s+/);
+      initialsEl.textContent =
+        (parts[0]?.[0] || "U").toUpperCase() + (parts[1]?.[0] || "").toUpperCase();
+      if (CONFIG.avatarUrl) {
+        const img = document.getElementById("avatarImg");
+        img.src = CONFIG.avatarUrl;
+        img.style.display = "block";
+        initialsEl.style.display = "none";
+      }
+
+      // Skills chips
+      const skillsWrap = document.getElementById("skillsChips");
+      skillsWrap.innerHTML = "";
+      CONFIG.skills.forEach((s) => {
+        const span = document.createElement("span");
+        span.className = "chip";
+        const p = CONFIG.skillIcons?.[s];
+        if (p) {
+          span.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${p}"></path></svg><span>${s}</span>`;
+        } else {
+          span.textContent = s;
+        }
+        skillsWrap.appendChild(span);
+      });
+
+      // Fun achievements badges
+      const achRow = document.getElementById("achievementsRow");
+      if (achRow) {
+        achRow.innerHTML = "";
+        const ACH_ICONS = {
+          // Simple 16x16 icons; selected by achievement title keywords.
+          bug:
+            "M6.5 1.5h3a1 1 0 0 1 1 1V4h1.25a.75.75 0 0 1 0 1.5H10.5V6H12a.75.75 0 0 1 0 1.5h-1.5V8H12a.75.75 0 0 1 0 1.5h-1.5v.75A3.75 3.75 0 0 1 6.75 14h-.5A3.75 3.75 0 0 1 2.5 10.25V9.5H1a.75.75 0 0 1 0-1.5h1.5V7.5H1a.75.75 0 0 1 0-1.5h1.5v-.5H1.25a.75.75 0 0 1 0-1.5H2.5V2.5a1 1 0 0 1 1-1h3Zm-2.5 3V6h6V4.5h-6Zm0 3v2.75A2.25 2.25 0 0 0 6.25 12.5h.5A2.25 2.25 0 0 0 9 10.25V7.5H4Z",
+          dashboard:
+            "M2.75 2.5a.75.75 0 0 0-.75.75v9.5c0 .414.336.75.75.75h10.5a.75.75 0 0 0 .75-.75V3.25a.75.75 0 0 0-.75-.75H2.75Zm.75 1.5h9v8h-9v-8Zm1.75 6.75a.75.75 0 0 1 .75-.75h.25V6.5a.75.75 0 0 1 1.5 0V10h.25a.75.75 0 0 1 0 1.5H6a.75.75 0 0 1-.75-.75Zm4.25-3.5a.75.75 0 0 1 1.5 0V10.75a.75.75 0 0 1-1.5 0V7.25Z",
+          coffee:
+            "M3.5 2.75A.75.75 0 0 1 4.25 2h5.5a.75.75 0 0 1 .75.75v2.5h.5A2.5 2.5 0 0 1 13.5 7.75v.5A2.5 2.5 0 0 1 11 10.75h-.66A4.25 4.25 0 0 1 6.25 14H5.5A4.25 4.25 0 0 1 1.25 9.75v-7Zm7.5 6.5h.25A1 1 0 0 0 12.25 8.25v-.5A1 1 0 0 0 11.25 6.75H11v2.5Z",
+          spark:
+            "M8 0.75a.75.75 0 0 1 .75.75v2.1l1.7-1.24a.75.75 0 1 1 .88 1.21L9.6 4.8h2.1a.75.75 0 0 1 0 1.5H9.6l1.73 1.23a.75.75 0 1 1-.88 1.21L8.75 7.5v2.1a.75.75 0 0 1-1.5 0V7.5L5.55 8.74a.75.75 0 1 1-.88-1.21L6.4 6.3H4.3a.75.75 0 0 1 0-1.5h2.1L4.67 3.57a.75.75 0 1 1 .88-1.21L7.25 3.6V1.5A.75.75 0 0 1 8 .75Z",
+        };
+
+        function achievementIconPath(title) {
+          const t = String(title || "").toLowerCase();
+          if (t.includes("bug") || t.includes("debug") || t.includes("error")) return ACH_ICONS.bug;
+          if (t.includes("dash") || t.includes("chart") || t.includes("insight")) return ACH_ICONS.dashboard;
+          if (t.includes("coffee") || t.includes("espresso") || t.includes("caffeine")) return ACH_ICONS.coffee;
+          return ACH_ICONS.spark;
+        }
+
+        async function pngToCircleDataUrl(url) {
+          // Mask the provided square PNG into a perfect circle.
+          const img = new Image();
+          img.decoding = "async";
+          img.loading = "eager";
+          img.src = url;
+          await img.decode();
+
+          const canvas = document.createElement("canvas");
+          const srcW = img.naturalWidth || img.width;
+          const srcH = img.naturalHeight || img.height;
+          const size = Math.min(srcW, srcH);
+          canvas.width = size;
+          canvas.height = size;
+
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return url;
+
+          // center-crop to square, then clip to circle
+          const sx = Math.floor((srcW - size) / 2);
+          const sy = Math.floor((srcH - size) / 2);
+
+          ctx.clearRect(0, 0, size, size);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(img, sx, sy, size, size, 0, 0, size, size);
+          ctx.restore();
+
+          return canvas.toDataURL("image/png");
+        }
+
+        (CONFIG.funAchievements || []).forEach((a) => {
+          const b = document.createElement("div");
+          b.className = `badge-round ${a.style || ""}`.trim();
+          const title = a.title || "Achievement";
+          const detail = a.detail || "";
+          b.setAttribute("data-tip", detail ? `${title} — ${detail}` : title);
+          b.setAttribute("aria-label", title);
+          if (a.iconUrl) {
+            b.innerHTML = `<div class="badge-media"><img alt="" /></div>`;
+            const el = b.querySelector("img");
+            const fit = a.fit || {};
+            const scale = typeof fit.scale === "number" ? fit.scale : 1;
+            const x = typeof fit.x === "number" ? fit.x : 0;
+            const y = typeof fit.y === "number" ? fit.y : 0;
+            b.style.setProperty("--img-t", `translate(${x}px, ${y}px) scale(${scale})`);
+            if (el && a.imgFilter) el.style.filter = a.imgFilter;
+            // async: mask into a perfect circle and set final src
+            pngToCircleDataUrl(a.iconUrl)
+              .then((src) => {
+                if (el) el.src = src;
+              })
+              .catch(() => {
+                if (el) el.src = a.iconUrl;
+              });
+          } else {
+            b.innerHTML = `
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="${a.svgPath || achievementIconPath(title)}"></path>
+              </svg>
+            `;
+          }
+          achRow.appendChild(b);
+        });
+      }
+
+      // Notice
+      const noticeText = document.getElementById("noticeText");
+      if (noticeText) {
+        noticeText.innerHTML = "";
+        noticeText.append(document.createTextNode(CONFIG.notice.text));
+        const settingsLink = document.createElement("a");
+        settingsLink.id = "settingsLink";
+        settingsLink.textContent = CONFIG.notice.linkText;
+        settingsLink.href = CONFIG.notice.linkUrl;
+        noticeText.append(settingsLink);
+        noticeText.append(document.createTextNode("."));
+      }
+
+      // Footer links
+      document.getElementById("footerLinkedIn").href = CONFIG.links.linkedin;
+      document.getElementById("footerGitHub").href = CONFIG.links.github;
+      const footerEmail = document.getElementById("footerEmail");
+      footerEmail.href = `mailto:${CONFIG.email}`;
+
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+      // ---------- Popular repositories ----------
+      const repoGrid = document.getElementById("repoGrid");
+      const repoCountPill = document.getElementById("repoCountPill");
+      repoCountPill.textContent = String(CONFIG.pins.length);
+      const reposCountInline = document.getElementById("reposCountInline");
+      if (reposCountInline) reposCountInline.textContent = String(CONFIG.pins.length);
+      const viewAllLink = document.getElementById("viewAllLink");
+      if (viewAllLink) viewAllLink.href = CONFIG.links.github;
+
+      function repoIconSvg() {
+        return `
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 1 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 0 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 0 1 1-1Zm-7.25 10.75v3.25a.25.25 0 0 0 .4.2l1.45-1.087a.25.25 0 0 1 .3 0L8.85 15.7a.25.25 0 0 0 .4-.2v-3.25a.25.25 0 0 0-.25-.25h-3.5a.25.25 0 0 0-.25.25Z"></path>
+          </svg>`;
+      }
+
+      function openProjectModal(project) {
+        const modal = document.getElementById("projectModal");
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        document.getElementById("mTitle").textContent = project.name;
+        document.getElementById("mDesc").textContent = project.desc || "";
+
+        const mRepo = document.getElementById("mRepo");
+        const mLive = document.getElementById("mLive");
+        mRepo.href = project.repoUrl || "#";
+        mLive.href = project.liveUrl || "#";
+
+        const img = document.getElementById("mImg");
+        if (project.coverUrl) {
+          img.src = project.coverUrl;
+          img.style.display = "block";
+        } else {
+          img.style.display = "none";
+        }
+
+        const tags = document.getElementById("mTags");
+        tags.innerHTML = "";
+        (project.topics || []).forEach((t) => {
+          const span = document.createElement("span");
+          span.className = "topic";
+          span.textContent = t;
+          tags.appendChild(span);
+        });
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function renderRepos(repos) {
+        repoGrid.innerHTML = "";
+        repos.forEach((p) => {
+          const card = document.createElement("article");
+          card.className = "repo-card";
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", `Open ${p.name}`);
+
+          const topics = (p.topics || []).slice(0, 4);
+          const tagsHtml = topics
+            .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
+            .join("");
+
+          card.innerHTML = `
+            <div class="repo-cover">
+              <img alt="" />
+            </div>
+            <div class="repo-body">
+              <div class="repo-top">
+                <a class="repo-name" href="${p.repoUrl || "#"}" target="_blank" rel="noreferrer">
+                  ${repoIconSvg()}
+                  <span>${escapeHtml(p.name)}</span>
+                </a>
+                <span class="repo-vis">${escapeHtml(p.visibility || "Public")}</span>
+              </div>
+              <div class="repo-desc">${escapeHtml(p.desc || "")}</div>
+              <div class="repo-topics">${tagsHtml}</div>
+              <div class="repo-meta">
+                <span><span class="lang-dot" style="background:${p.lang?.color || "#8b949e"}"></span>${escapeHtml(p.lang?.label || "Project")}</span>
+              </div>
+            </div>
+          `;
+
+          const img = card.querySelector(".repo-cover img");
+          if (img && p.coverUrl) {
+            img.src = p.coverUrl;
+            img.style.display = "block";
+          }
+
+          const activate = () => openProjectModal(p);
+          card.addEventListener("click", (e) => {
+            // let clicks on the repo link behave normally; otherwise open modal
+            if (e.target && e.target.closest && e.target.closest("a")) return;
+            activate();
+          });
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") activate();
+          });
+
+          repoGrid.appendChild(card);
+        });
+      }
+
+      // Default render (static pins)
+      let ALL_REPOS = CONFIG.pins.slice();
+      renderRepos(ALL_REPOS);
+
+      // Search + filter chips (GitHub-like)
+      const repoSearch = document.getElementById("repoSearch");
+      const repoFilters = document.getElementById("repoFilters");
+      let activeFilter = "";
+
+      function collectFilters(repos) {
+        const set = new Set();
+        repos.forEach((r) => (r.topics || []).forEach((t) => set.add(t)));
+        // also add skills as quick filters
+        (CONFIG.skills || []).forEach((s) => set.add(s));
+        return Array.from(set).slice(0, 8);
+      }
+
+      function renderFilterChips(filters) {
+        if (!repoFilters) return;
+        repoFilters.innerHTML = "";
+        filters.forEach((f) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "fchip";
+          const p = CONFIG.skillIcons?.[f];
+          if (p) {
+            b.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${p}"></path></svg><span>${escapeHtml(f)}</span>`;
+          } else {
+            b.textContent = f;
+          }
+          b.addEventListener("click", () => {
+            activeFilter = activeFilter === f ? "" : f;
+            renderFilterChips(filters);
+            applyRepoQuery();
+          });
+          if (activeFilter === f) b.classList.add("active");
+          repoFilters.appendChild(b);
+        });
+      }
+
+      function matchesFilter(repo, f) {
+        if (!f) return true;
+        const t = (repo.topics || []).map((x) => String(x).toLowerCase());
+        return t.includes(String(f).toLowerCase()) || String(repo.lang?.label || "").toLowerCase() === String(f).toLowerCase();
+      }
+
+      function applyRepoQuery() {
+        const q = (repoSearch?.value || "").trim().toLowerCase();
+        const filtered = ALL_REPOS.filter((r) => {
+          const blob = `${r.name} ${r.desc || ""} ${(r.topics || []).join(" ")} ${r.lang?.label || ""}`.toLowerCase();
+          const okQ = !q || blob.includes(q);
+          const okF = matchesFilter(r, activeFilter);
+          return okQ && okF;
+        });
+        renderRepos(filtered);
+        if (reposCountInline) reposCountInline.textContent = String(filtered.length);
+      }
+
+      if (repoSearch) repoSearch.addEventListener("input", applyRepoQuery);
+      renderFilterChips(collectFilters(ALL_REPOS));
+
+      // ---------- Optional: hydrate from GitHub (profile + repos) ----------
+      const LANG_COLORS = {
+        JavaScript: "#f1e05a",
+        TypeScript: "#3178c6",
+        Python: "#3572A5",
+        Jupyter: "#DA5B0B",
+        HTML: "#e34c26",
+        CSS: "#563d7c",
+        SQL: "#e38c00",
+        Shell: "#89e051",
+        R: "#198ce7",
+      };
+
+      function langColor(label) {
+        return LANG_COLORS[label] || "#8b949e";
+      }
+
+      async function fetchJson(url, { timeoutMs = 8000 } = {}) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, {
+            signal: ctrl.signal,
+            headers: { Accept: "application/vnd.github+json" },
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } finally {
+          clearTimeout(t);
+        }
+      }
+
+      async function hydrateFromGitHub() {
+        if (!CONFIG.githubLive?.enabled) return;
+        const user = await fetchJson(`https://api.github.com/users/${CONFIG.handle}`);
+
+        // Profile fields (only override when present)
+        if (user.name) {
+          document.getElementById("fullName").textContent = user.name;
+          document.getElementById("footerName").textContent = user.name;
+        }
+        if (typeof user.bio === "string" && user.bio.trim()) {
+          document.getElementById("bio").textContent = user.bio;
+        }
+        if (typeof user.location === "string" && user.location.trim()) {
+          document.getElementById("location").textContent = user.location;
+        }
+        if (typeof user.followers === "number") {
+          document.getElementById("followersCount").textContent = String(user.followers);
+        }
+        if (typeof user.following === "number") {
+          document.getElementById("followingCount").textContent = String(user.following);
+        }
+
+        // Avatar (prefer live avatar, keeps initials fallback)
+        if (user.avatar_url) {
+          const img = document.getElementById("avatarImg");
+          img.src = user.avatar_url;
+          img.style.display = "block";
+          document.getElementById("avatarInitials").style.display = "none";
+        }
+
+        // Repo count pill (match GitHub "Repositories" count)
+        if (typeof user.public_repos === "number") {
+          repoCountPill.textContent = String(user.public_repos);
+          if (reposCountInline) reposCountInline.textContent = String(user.public_repos);
+        }
+
+        // Popular repos (approx): top by stars, excluding forks if desired
+        const repos = await fetchJson(
+          `https://api.github.com/users/${CONFIG.handle}/repos?per_page=100&sort=updated`
+        );
+        const filtered = (repos || [])
+          .filter((r) => (CONFIG.githubLive.excludeForks ? !r.fork : true))
+          .sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))
+          .slice(0, CONFIG.githubLive.popularReposLimit || 6)
+          .map((r) => ({
+            name: r.name,
+            visibility: (r.visibility || "public").replace(/^./, (c) => c.toUpperCase()),
+            lang: { label: r.language || "Project", color: langColor(r.language) },
+            desc: r.description || "",
+            topics: [],
+            repoUrl: r.html_url,
+            liveUrl: r.homepage || "",
+            coverUrl: "",
+          }));
+
+        if (filtered.length) {
+          ALL_REPOS = filtered;
+          renderRepos(ALL_REPOS);
+          renderFilterChips(collectFilters(ALL_REPOS));
+          applyRepoQuery();
+        }
+      }
+
+      hydrateFromGitHub().catch(() => {
+        // silent fallback to CONFIG.pins (rate limits / offline)
+      });
+
+      // Keep the modal wiring working with the default render (re-render uses same handlers)
+      // (No additional wiring needed: handlers are attached per card in renderRepos.)
+
+      // ---------- Contributions ----------
+      const contribImg = document.getElementById("contribImg");
+      if (CONFIG.contributions.imageUrl) {
+        contribImg.src = CONFIG.contributions.imageUrl;
+        contribImg.style.display = "block";
+        // hide synthetic grid when using a real image chart
+        const hm = document.querySelector(".heatmap");
+        if (hm) hm.style.display = "none";
+      }
+
+      // ---------- Contributions heatmap (synthetic, GitHub-like) ----------
+      document.getElementById("contribTitle").textContent = CONFIG.contributions.totalText;
+      const monthLabels = document.getElementById("monthLabels");
+      monthLabels.innerHTML = "";
+      CONFIG.contributions.months.forEach((m) => {
+        const span = document.createElement("span");
+        span.textContent = m;
+        monthLabels.appendChild(span);
+      });
+
+      const heatSquares = document.getElementById("heatSquares");
+      heatSquares.innerHTML = "";
+      const levels = ["sq", "sq l1", "sq l2", "sq l3", "sq l4"];
+      // 7 rows x weeks columns
+      for (let week = 0; week < CONFIG.contributions.weeks; week++) {
+        for (let day = 0; day < 7; day++) {
+          const d = document.createElement("div");
+          const r = Math.random();
+          const idx = r < 0.55 ? 0 : r < 0.72 ? 1 : r < 0.84 ? 2 : r < 0.93 ? 3 : 4;
+          d.className = levels[idx];
+          heatSquares.appendChild(d);
+        }
+      }
+
+      // Year buttons (visual only, to match screenshot)
+      document.querySelectorAll(".year-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".year-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      // Modal close interactions
+      const modal = document.getElementById("projectModal");
+      const close = () => {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "auto";
+      };
+      document.getElementById("mClose").addEventListener("click", close);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) close();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") close();
+      });
+
+      // Global search UX sugar: press "/" focuses the input (like GitHub).
+      const globalSearch = document.getElementById("globalSearch");
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== globalSearch) {
+          e.preventDefault();
+          globalSearch.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
+
